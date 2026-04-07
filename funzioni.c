@@ -27,7 +27,7 @@ int main() {
         ClearBackground(RAYWHITE);
         DrawLineEx((Vector2){0, dim/2}, (Vector2){dim, dim/2}, 3.0f, BLACK);
         DrawLineEx((Vector2){dim/2, 0}, (Vector2){dim/2, dim}, 3.0f, BLACK); 
-        
+
         x = -range/2.0;
         for (float k=-range/2;k<=range/2;k++) {
             int pixel = (k + range/2.0) / range * 1400;
@@ -51,6 +51,13 @@ int main() {
             x += range*(1.0/1400);
         }
         EndDrawing();
+        
+        if (GetMouseWheelMove()>0) {
+            range -= 1;
+        } else if (GetMouseWheelMove()<0) {
+            range += 1;
+        }
+    
     }
     te_free(expr);
     CloseWindow();
